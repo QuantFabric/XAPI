@@ -1,0 +1,15 @@
+#!/bin/bash
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
+
+if [ -z "$1" ]
+then
+    echo "No device specified. use exanic0 as deault."
+    NIC="0"
+else
+    NIC=$(echo ${1} | cut -d 'c' -f 2)
+fi
+
+EXANIC_RED="$DIR/exablaze-tools --with-nic-id=${NIC}"
+${EXANIC_RED} --write-to-reg=910 --with-value=0
+
+

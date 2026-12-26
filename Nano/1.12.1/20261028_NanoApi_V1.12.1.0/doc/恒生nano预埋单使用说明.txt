@@ -1,0 +1,7 @@
+函数说明（参考HSExtendTradeApi.h文件）：
+预埋报单录入函数：
+ReqAdvanceOrderInsert
+OnRspErrorAdvanceOrderInsert
+原先机制：
+预埋时机：
+1，需要在非连续交易时间段下单，等到下个连续交易时间段把单子报送出去。

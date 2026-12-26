@@ -1,0 +1,76 @@
+#!/bin/bash
+
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
+
+if [ -z "$1" ]
+then
+    echo "No device specified. use exanic0 as deault."
+    NIC="0"
+else
+    NIC=$(echo ${1} | cut -d 'c' -f 2)
+fi
+
+EXANIC_RED="$DIR/exablaze-tools --with-nic-id=${NIC} --read-from-reg"
+
+echo -e "~~~~~~~~~~~~~~~~~~~~~Version Info~~~~~~~~~~~~~~~~~
+Ver Compile Version\t 1\t $(${EXANIC_RED}=1)
+Ver Compile Date\t 2\t $(${EXANIC_RED}=2)
+~~~~~~~~~~~~~~~~~~~~~Exablaze FPGA CFG~~~~~~~~~~~~~~~~~
+Decode Enable\t 900\t $(${EXANIC_RED}=900)
+Orginal Data Enable\t 901\t $(${EXANIC_RED}=901)
+Raw Mux\t 902\t $(${EXANIC_RED}=902)
+Dst IP Mux\t 903\t $(${EXANIC_RED}=903)
+dst mac p1\t 920\t $(${EXANIC_RED}=920)
+dst mac p2\t 921\t $(${EXANIC_RED}=921)
+dst_ip_p1\t 922\t $(${EXANIC_RED}=922)
+dst_ip_p2\t 923\t $(${EXANIC_RED}=923)
+dst_port_p1\t 924\t $(${EXANIC_RED}=924)
+dst_port_p2\t 925\t $(${EXANIC_RED}=925)
+src_mac_p1\t 926\t $(${EXANIC_RED}=926)
+src_mac_p2\t 927\t $(${EXANIC_RED}=927)
+src_ip_p1\t 928\t $(${EXANIC_RED}=928)
+src_ip_p2\t 929\t $(${EXANIC_RED}=929)
+src_port_p1\t 930\t $(${EXANIC_RED}=930)
+src_port_p2\t 931\t $(${EXANIC_RED}=931)
+Multi IP A\t 940\t $(${EXANIC_RED}=940)
+Multi IP B\t 941\t $(${EXANIC_RED}=941)
+Multi port A\t 942\t $(${EXANIC_RED}=942)
+Multi port B\t 943\t $(${EXANIC_RED}=943)
+~~~~~~~~~~~~~~~~~~~~~Exablaze FPGA Work Info~~~~~~~~~~~~~~~~~
+key_a_0\t 600\t $(${EXANIC_RED}=600)
+key_a_15\t 615\t $(${EXANIC_RED}=615)
+key_b_0\t 616\t $(${EXANIC_RED}=616)
+key_b_15\t 631\t $(${EXANIC_RED}=631)
+decipher_a_mode\t 640\t $(${EXANIC_RED}=640)
+decipher_b_mode\t 641\t $(${EXANIC_RED}=641)
+decode_en_status_ch1\t 1008\t $(${EXANIC_RED}=1008)
+decode_en_status_ch2\t 1009\t $(${EXANIC_RED}=1009)
+next seq no\t 910\t $(${EXANIC_RED}=910)
+seq_no_first\t 1115\t $(${EXANIC_RED}=1115)
+seq_no_last\t 1116\t $(${EXANIC_RED}=1116)
+seq_no_max\t 1117\t $(${EXANIC_RED}=1117)
+cnt_rx0_sof\t 1101\t $(${EXANIC_RED}=1101)
+cnt_rx1_sof\t 1102\t $(${EXANIC_RED}=1102)
+cnt_pcie_sof\t 1103\t $(${EXANIC_RED}=1103)
+cnt_pcie_eof\t 1104\t $(${EXANIC_RED}=1104)
+cnt_net_sof\t 1105\t $(${EXANIC_RED}=1105)
+cnt_net_eof\t 1106\t $(${EXANIC_RED}=1106)
+cnt_ssr_sof\t 1109\t $(${EXANIC_RED}=1109)
+cnt_ssr_eof\t 1110\t $(${EXANIC_RED}=1110)
+cnt_mux_sof\t 1107\t $(${EXANIC_RED}=1107)
+cnt_mux_eof\t 1108\t $(${EXANIC_RED}=1108)
+cnt_mux_ip_1\t 1111\t $(${EXANIC_RED}=1111)
+cnt_mux_ip_2\t 1112\t $(${EXANIC_RED}=1112)
+cnt_mux_ch_1\t 1113\t $(${EXANIC_RED}=1113)
+cnt_mux_ch_2\t 1114\t $(${EXANIC_RED}=1114)
+cnt_rec_ip1_ch1\t 1118\t $(${EXANIC_RED}=1118)
+cnt_rec_ip2_ch1\t 1119\t $(${EXANIC_RED}=1119)
+cnt_rec_ip1_ch2\t 1120\t $(${EXANIC_RED}=1120)
+cnt_rec_ip2_ch2\t 1121\t $(${EXANIC_RED}=1121)
+cnt_ip1_seq_no_vld_ch1\t 1122\t $(${EXANIC_RED}=1122)
+cnt_ip2_seq_no_vld_ch1\t 1123\t $(${EXANIC_RED}=1123)
+cnt_mux_seq_no_vld_ch1\t 1124\t $(${EXANIC_RED}=1124)
+cnt_rx0_err\t 1125\t $(${EXANIC_RED}=1125)
+cnt_rx1_err\t 1126\t $(${EXANIC_RED}=1126)
+cnt_rx0_crc_fail\t 1127\t $(${EXANIC_RED}=1127)
+cnt_rx1_crc_fail\t 1128\t $(${EXANIC_RED}=1128)" | sh $DIR/table -15 -red,-green,-blue
