@@ -3,6 +3,8 @@
 extern "C" {
 #endif
 
+#include <stdint.h>
+
 #pragma pack(push, 1)
 
 //2.0接口结构体（Datafeet2.0交易所推送格式，相较于Datafeet1.0结构体主要变化为部分字段由double类型调整为int64_t类型）
